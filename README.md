@@ -13,6 +13,9 @@ Binder is an amazing service that allows you to create an executable environment
 Jupyter notebooks. That way, you can play with the examples and try new things without having to install anything locally.
 Binder builds its environment from the [`Dockerfile`](Dockerfile) of this repository.
 
+To try the examples with the latest snapshot of Almond, built from its `main` branch, [run them from the `snapshot` branch](https://mybinder.org/v2/gh/almond-sh/examples/snapshot?urlpath=lab%2Ftree%2Findex.ipynb) instead.
+That branch follows `main`, but has its `Dockerfile` based on the [`almondsh/almond-snapshot`](https://hub.docker.com/r/almondsh/almond-snapshot) image. A [workflow](.github/workflows/snapshot-branch.yml) updates it a few times a day, when `main` or that image change.
+
 ## See Notebook Output in nbviewer
 You can view the notebooks directly on GitHub, as it has a basic renderer for Jupyter notebooks. It doesn't execute any JavaScript though, which severely limits its ability to show dynamically generated plots, e.g. from plotly.
 
