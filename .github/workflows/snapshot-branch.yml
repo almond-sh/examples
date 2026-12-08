@@ -1,0 +1,31 @@
+name: Snapshot branch
+
+# Keeps the snapshot branch (main, based on the almondsh/almond-snapshot image) up-to-date, for
+# https://mybinder.org/v2/gh/almond-sh/examples/snapshot?urlpath=lab%2Ftree%2Findex.ipynb
+# See scripts/update-snapshot-branch.sh
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    # almondsh/almond-snapshot is updated after each push to the main branch of almond
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: snapshot-branch
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'almond-sh/examples'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: scripts/update-snapshot-branch.sh --push
