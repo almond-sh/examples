@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Updates the snapshot branch, that follows main, but has the Dockerfile based on the latest
+# Updates the next branch, that follows main, but has the Dockerfile based on the latest
 # almondsh/almond-snapshot image (built from the main branch of almond after each push to it), so
 # that the examples can be run on Binder with the latest almond, at
-# https://mybinder.org/v2/gh/almond-sh/examples/snapshot?urlpath=lab%2Ftree%2Findex.ipynb
+# https://mybinder.org/v2/gh/almond-sh/examples/next?urlpath=lab%2Ftree%2Findex.ipynb
 #
 # The image is pinned by digest, so that the branch gets a new commit whenever the image changes:
 # Binder builds images per commit, and wouldn't pick a newer almondsh/almond-snapshot otherwise.
-# The snapshot branch is main plus a single commit changing the Dockerfile, and is force-pushed
+# The next branch is main plus a single commit changing the Dockerfile, and is force-pushed
 # when main or the image change.
 #
-# Usage: scripts/update-snapshot-branch.sh [--push]
+# Usage: scripts/update-next-branch.sh [--push]
 # Without --push, only prints what would be pushed. Requires curl, jq and git, and is run from
 # a checkout of the repository with main checked out. On GitHub Actions, the commit it pushes, if any,
 # is the 'pushed' output of its step.
@@ -19,7 +19,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 IMAGE="${IMAGE:-almondsh/almond-snapshot}"
 TAG="${TAG:-latest}"
-BRANCH=snapshot
+BRANCH=next
 PUSH=false
 if [[ ${1:-} == --push ]]; then
   PUSH=true
@@ -56,7 +56,7 @@ git update-index --cacheinfo "100644,$BLOB,Dockerfile"
 TREE="$(git write-tree)"
 unset GIT_INDEX_FILE
 
-# Nothing to do if the snapshot branch already is main plus the same change
+# Nothing to do if the next branch already is main plus the same change
 if git fetch -q origin "refs/heads/$BRANCH" 2>/dev/null; then
   CURRENT="$(git rev-parse FETCH_HEAD)"
   if [[ $(git rev-parse "$CURRENT^{tree}") == "$TREE" && $(git rev-parse "$CURRENT^") == "$MAIN" ]]; then

@@ -1,8 +1,8 @@
-name: Snapshot branch
+name: Next branch
 
-# Keeps the snapshot branch (main, based on the almondsh/almond-snapshot image) up-to-date, for
-# https://mybinder.org/v2/gh/almond-sh/examples/snapshot?urlpath=lab%2Ftree%2Findex.ipynb
-# See scripts/update-snapshot-branch.sh
+# Keeps the next branch (main, based on the almondsh/almond-snapshot image) up-to-date, for
+# https://mybinder.org/v2/gh/almond-sh/examples/next?urlpath=lab%2Ftree%2Findex.ipynb
+# See scripts/update-next-branch.sh
 # Each time it pushes the branch, it runs the notebooks on it (see notebooks.yml), to check that they
 # run fine with the almond snapshot. Pushes made with the GITHUB_TOKEN don't trigger workflows, but for
 # workflow_dispatch, so the notebooks workflow is dispatched explicitly.
@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: snapshot-branch
+  group: next-branch
   cancel-in-progress: false
 
 jobs:
@@ -34,12 +34,12 @@ jobs:
         with:
           ref: main
       - id: update
-        run: scripts/update-snapshot-branch.sh --push
-      - name: Run the notebooks on the snapshot branch
+        run: scripts/update-next-branch.sh --push
+      - name: Run the notebooks on the next branch
         if: steps.update.outputs.pushed != ''
         env:
           GH_TOKEN: ${{ github.token }}
           PUSHED: ${{ steps.update.outputs.pushed }}
         run: |
-          gh workflow run notebooks.yml --ref snapshot
-          echo "Notebooks workflow dispatched for $PUSHED: https://github.com/$GITHUB_REPOSITORY/actions/workflows/notebooks.yml?query=branch%3Asnapshot" >> "$GITHUB_STEP_SUMMARY"
+          gh workflow run notebooks.yml --ref next
+          echo "Notebooks workflow dispatched for $PUSHED: https://github.com/$GITHUB_REPOSITORY/actions/workflows/notebooks.yml?query=branch%3Anext" >> "$GITHUB_STEP_SUMMARY"
