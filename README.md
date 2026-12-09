@@ -5,11 +5,13 @@
     <td>release</td>
     <td><a href="https://mybinder.org/v2/gh/almond-sh/examples/main?urlpath=lab%2Ftree%2Findex.ipynb"><img src="https://mybinder.org/badge_logo.svg" alt="Binder"></a></td>
     <td><a href="https://nbviewer.org/github/almond-sh/examples/tree/main/notebooks/index.ipynb"><img src="https://img.shields.io/badge/view%20on-nbviewer-brightgreen.svg" alt="nbviewer"></a></td>
+    <td><a href="https://github.com/almond-sh/examples/actions/workflows/notebooks.yml?query=branch%3Amain"><img src="https://github.com/almond-sh/examples/actions/workflows/notebooks.yml/badge.svg?branch=main" alt="Notebooks"></a></td>
   </tr>
   <tr>
     <td>next</td>
     <td><a href="https://mybinder.org/v2/gh/almond-sh/examples/next?urlpath=lab%2Ftree%2Findex.ipynb"><img src="https://mybinder.org/badge_logo.svg" alt="Binder"></a></td>
     <td><a href="https://nbviewer.org/github/almond-sh/examples/tree/next/notebooks/index.ipynb"><img src="https://img.shields.io/badge/view%20on-nbviewer-brightgreen.svg" alt="nbviewer"></a></td>
+    <td><a href="https://github.com/almond-sh/examples/actions/workflows/notebooks.yml?query=branch%3Anext"><img src="https://github.com/almond-sh/examples/actions/workflows/notebooks.yml/badge.svg?branch=next" alt="Notebooks"></a></td>
   </tr>
 </table>
 
