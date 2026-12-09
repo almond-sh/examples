@@ -1,5 +1,7 @@
-# Almond Examples [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/almond-sh/examples/main?urlpath=lab%2Ftree%2Findex.ipynb) [![nbviewer](https://img.shields.io/badge/view%20on-nbviewer-brightgreen.svg)](https://nbviewer.org/github/almond-sh/examples/tree/main/notebooks/index.ipynb)
+# Almond Examples
 
+release: [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/almond-sh/examples/main?urlpath=lab%2Ftree%2Findex.ipynb) [![nbviewer](https://img.shields.io/badge/view%20on-nbviewer-brightgreen.svg)](https://nbviewer.org/github/almond-sh/examples/tree/main/notebooks/index.ipynb)<br>
+next: [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/almond-sh/examples/next?urlpath=lab%2Ftree%2Findex.ipynb) [![nbviewer](https://img.shields.io/badge/view%20on-nbviewer-brightgreen.svg)](https://nbviewer.org/github/almond-sh/examples/tree/next/notebooks/index.ipynb)
 
 A collection of [Jupyter](https://jupyter.org/) notebooks showing what you can do with the [Almond](https://almond.sh) Scala kernel (see [`notebooks/index.ipynb`](notebooks/index.ipynb) for an overview).
 
@@ -13,9 +15,9 @@ Binder is a service that allows you to create an executable environment out of a
 Jupyter notebooks. That way, you can play with the examples and try new things without having to install anything locally.
 Binder builds its environment from the [`Dockerfile`](Dockerfile) of this repository.
 
-To try the examples with the latest snapshot of Almond, built from its `main` branch, [run them from the `snapshot` branch](https://mybinder.org/v2/gh/almond-sh/examples/snapshot?urlpath=lab%2Ftree%2Findex.ipynb) instead.
+To try the examples with the latest snapshot of Almond, built from its `main` branch, [run them from the `next` branch](https://mybinder.org/v2/gh/almond-sh/examples/next?urlpath=lab%2Ftree%2Findex.ipynb) instead.
 That branch follows `main`, but has its `Dockerfile` based on the [`almondsh/almond-snapshot`](https://hub.docker.com/r/almondsh/almond-snapshot) image. A [workflow](.github/workflows/snapshot-branch.yml) updates it a few times a day, when `main` or that image change,
-and [runs the notebooks on it](https://github.com/almond-sh/examples/actions/workflows/notebooks.yml?query=branch%3Asnapshot) each time,
+and [runs the notebooks on it](https://github.com/almond-sh/examples/actions/workflows/notebooks.yml?query=branch%3Anext) each time,
 to check that they run fine with the almond snapshot.
 
 ## See Notebook Output in nbviewer
@@ -85,7 +87,7 @@ A couple of notebooks have extra local requirements that the Docker image alread
 
 ## Checking the notebooks
 CI ([`.github/workflows/notebooks.yml`](.github/workflows/notebooks.yml)) runs all the notebooks in the Docker image, on each push to `main` and weekly, with the [Scala CLI](https://scala-cli.virtuslab.org)
-script [`scripts/run-notebooks.sc`](scripts/run-notebooks.sc). It also runs them on the [`snapshot` branch](#run-interactively-on-binder),
+script [`scripts/run-notebooks.sc`](scripts/run-notebooks.sc). It also runs them on the [`next` branch](#run-interactively-on-binder),
 each time it's updated, to check them against the latest almond snapshot.
 Cells showing code that doesn't compile or throws on purpose are tagged `raises-exception`: they must fail, and
 no other cell may. To run some notebooks the same way locally, with the kernels installed as above:
