@@ -24,7 +24,7 @@ Jupyter notebooks. That way, you can play with the examples and try new things w
 Binder builds its environment from the [`Dockerfile`](Dockerfile) of this repository.
 
 To try the examples with the latest snapshot of Almond, built from its `main` branch, [run them from the `next` branch](https://mybinder.org/v2/gh/almond-sh/examples/next?urlpath=lab%2Ftree%2Findex.ipynb) instead.
-That branch follows `main`, but has its `Dockerfile` based on the [`almondsh/almond-snapshot`](https://hub.docker.com/r/almondsh/almond-snapshot) image. A [workflow](.github/workflows/snapshot-branch.yml) updates it a few times a day, when `main` or that image change,
+That branch follows `main`, but has its `Dockerfile` based on the [`almondsh/almond-snapshot`](https://hub.docker.com/r/almondsh/almond-snapshot) image. A [workflow](.github/workflows/next-branch.yml) updates it a few times a day, when `main` or that image change,
 and [runs the notebooks on it](https://github.com/almond-sh/examples/actions/workflows/notebooks.yml?query=branch%3Anext) each time,
 to check that they run fine with the almond snapshot.
 
