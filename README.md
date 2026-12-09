@@ -1,7 +1,17 @@
 # Almond Examples
 
-release: [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/almond-sh/examples/main?urlpath=lab%2Ftree%2Findex.ipynb) [![nbviewer](https://img.shields.io/badge/view%20on-nbviewer-brightgreen.svg)](https://nbviewer.org/github/almond-sh/examples/tree/main/notebooks/index.ipynb)<br>
-next: [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/almond-sh/examples/next?urlpath=lab%2Ftree%2Findex.ipynb) [![nbviewer](https://img.shields.io/badge/view%20on-nbviewer-brightgreen.svg)](https://nbviewer.org/github/almond-sh/examples/tree/next/notebooks/index.ipynb)
+<table>
+  <tr>
+    <td>release</td>
+    <td><a href="https://mybinder.org/v2/gh/almond-sh/examples/main?urlpath=lab%2Ftree%2Findex.ipynb"><img src="https://mybinder.org/badge_logo.svg" alt="Binder"></a></td>
+    <td><a href="https://nbviewer.org/github/almond-sh/examples/tree/main/notebooks/index.ipynb"><img src="https://img.shields.io/badge/view%20on-nbviewer-brightgreen.svg" alt="nbviewer"></a></td>
+  </tr>
+  <tr>
+    <td>next</td>
+    <td><a href="https://mybinder.org/v2/gh/almond-sh/examples/next?urlpath=lab%2Ftree%2Findex.ipynb"><img src="https://mybinder.org/badge_logo.svg" alt="Binder"></a></td>
+    <td><a href="https://nbviewer.org/github/almond-sh/examples/tree/next/notebooks/index.ipynb"><img src="https://img.shields.io/badge/view%20on-nbviewer-brightgreen.svg" alt="nbviewer"></a></td>
+  </tr>
+</table>
 
 A collection of [Jupyter](https://jupyter.org/) notebooks showing what you can do with the [Almond](https://almond.sh) Scala kernel (see [`notebooks/index.ipynb`](notebooks/index.ipynb) for an overview).
 
