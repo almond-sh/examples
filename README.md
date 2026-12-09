@@ -14,7 +14,9 @@ Jupyter notebooks. That way, you can play with the examples and try new things w
 Binder builds its environment from the [`Dockerfile`](Dockerfile) of this repository.
 
 To try the examples with the latest snapshot of Almond, built from its `main` branch, [run them from the `snapshot` branch](https://mybinder.org/v2/gh/almond-sh/examples/snapshot?urlpath=lab%2Ftree%2Findex.ipynb) instead.
-That branch follows `main`, but has its `Dockerfile` based on the [`almondsh/almond-snapshot`](https://hub.docker.com/r/almondsh/almond-snapshot) image. A [workflow](.github/workflows/snapshot-branch.yml) updates it a few times a day, when `main` or that image change.
+That branch follows `main`, but has its `Dockerfile` based on the [`almondsh/almond-snapshot`](https://hub.docker.com/r/almondsh/almond-snapshot) image. A [workflow](.github/workflows/snapshot-branch.yml) updates it a few times a day, when `main` or that image change,
+and [runs the notebooks on it](https://github.com/almond-sh/examples/actions/workflows/notebooks.yml?query=branch%3Asnapshot) each time,
+to check that they run fine with the almond snapshot.
 
 ## See Notebook Output in nbviewer
 You can view the notebooks directly on GitHub, as it has a basic renderer for Jupyter notebooks. It doesn't execute any JavaScript though, which severely limits its ability to show dynamically generated plots, e.g. from plotly.
@@ -81,7 +83,8 @@ To run these notebooks locally:
 
 ## Checking the notebooks
 CI runs all the notebooks in the Docker image, on each change and weekly, with the [Scala CLI](https://scala-cli.virtuslab.org)
-script [`scripts/run-notebooks.sc`](scripts/run-notebooks.sc).
+script [`scripts/run-notebooks.sc`](scripts/run-notebooks.sc). It also runs them on the [`snapshot` branch](#run-interactively-on-binder),
+each time it's updated, to check them against the latest almond snapshot.
 Cells showing code that doesn't compile or throws on purpose are tagged `raises-exception`: they must fail, and
 no other cell may. To run some notebooks the same way locally, with the kernels installed as above:
 ```bash

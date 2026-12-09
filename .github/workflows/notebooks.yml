@@ -4,11 +4,20 @@ on:
   push:
     branches:
       - main
+      # main with the Dockerfile based on the latest almond snapshot (see snapshot-branch.yml, that
+      # dispatches this workflow on it when it pushes it, as its pushes don't trigger this)
+      - snapshot
   pull_request:
   schedule:
     # weekly, to catch dependencies or external services breaking
     - cron: "0 6 * * 1"
   workflow_dispatch:
+
+# The snapshot branch can be updated every few hours: a run on it cancels the previous one, if it's
+# still running. Runs on other refs don't cancel each other (their group is their run id).
+concurrency:
+  group: notebooks-${{ github.ref == 'refs/heads/snapshot' && 'snapshot' || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   list:
@@ -64,6 +73,9 @@ jobs:
           extraFiles: '["Dockerfile", "scripts/run-notebooks.sc", "${{ matrix.notebook }}"]'
           # not run with Ammonite
           ignoreAmmonite: 'true'
+          # The Dockerfile of the snapshot branch changes with each almond snapshot, so its runs would
+          # save new caches every few hours, evicting those of main: they only restore caches
+          cacheMode: ${{ github.ref == 'refs/heads/snapshot' && 'read' || '' }}
       - run: docker build -t almond-examples .
       - name: Download Scala CLI
         # The image doesn't have Scala CLI, so we pass it one

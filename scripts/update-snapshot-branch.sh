@@ -11,7 +11,8 @@
 #
 # Usage: scripts/update-snapshot-branch.sh [--push]
 # Without --push, only prints what would be pushed. Requires curl, jq and git, and is run from
-# a checkout of the repository with main checked out.
+# a checkout of the repository with main checked out. On GitHub Actions, the commit it pushes, if any,
+# is the 'pushed' output of its step.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -74,6 +75,9 @@ git --no-pager diff "$MAIN" "$COMMIT"
 
 if [[ $PUSH == true ]]; then
   git push --force origin "$COMMIT:refs/heads/$BRANCH"
+  if [[ -n ${GITHUB_OUTPUT:-} ]]; then
+    echo "pushed=$COMMIT" >> "$GITHUB_OUTPUT"
+  fi
 else
   echo "Not pushing $COMMIT to $BRANCH (pass --push to push it)"
 fi
