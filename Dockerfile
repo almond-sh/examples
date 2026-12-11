@@ -1,4 +1,4 @@
-FROM almondsh/almond:0.15.0
+FROM almondsh/almond-snapshot:latest@sha256:133981ddd9896d21213c51a3402ee33742d0aa3323acfa3059ee53a9f2494d4a
 
 USER root
 # dot, used by reftree in interactive_computing_article.ipynb
