@@ -13,7 +13,7 @@
 
 A collection of [Jupyter](https://jupyter.org/) notebooks showing what you can do with the [Almond](https://almond.sh) Scala kernel (see [`notebooks/index.ipynb`](notebooks/index.ipynb) for an overview).
 
-The notebooks use almond 0.15.0 with Scala 2.13, except [the dedav4s one](notebooks/visualization/dedav4s.ipynb), that uses Scala 3.9.
+The notebooks use almond 0.16.0 with Scala 2.13, except [the dedav4s one](notebooks/visualization/dedav4s.ipynb), that uses Scala 3.10.
 
 ## Run interactively on Binder
 The easiest way to get started is to [run the examples on Binder](https://mybinder.org/v2/gh/almond-sh/examples/main?urlpath=lab%2Ftree%2Findex.ipynb).
@@ -40,8 +40,7 @@ An even better way to learn about Jupyter and Almond is to run it locally so you
 
 ### Via Docker
 The [`Dockerfile`](Dockerfile) of this repository builds an image with the notebooks, based on the
-[almond Docker image](https://almond.sh/docs/try-docker) (whose images are only available for x86-64 as of almond 0.15.0).
-Build and run it with
+[almond Docker image](https://almond.sh/docs/try-docker), on x86-64 or ARM64. Build and run it with
 
 ```bash
 docker build -t almond-examples .
@@ -76,13 +75,13 @@ To run these notebooks locally:
    `pip install -r jupyter/requirements.txt` installs the JupyterLab version and extensions of the Docker image.
 3. Install an [Almond kernel](https://almond.sh/docs/quick-start-install) for Scala 2.13, with the id `scala213`, like
    ```bash
-   cs launch --use-bootstrap almond:0.15.0 --scala 2.13.18 -- \
+   cs launch --use-bootstrap almond:0.16.0 --scala 2.13.18 -- \
      --install --id scala213 --display-name "Scala 2.13" --variable-inspector --use-notebook-coursier-logger
    ```
-   and, for [the dedav4s notebook](notebooks/visualization/dedav4s.ipynb), one for Scala 3.9, with the id `scala39`, like
+   and, for [the dedav4s notebook](notebooks/visualization/dedav4s.ipynb), one for Scala 3.10, with the id `scala310`, like
    ```bash
-   cs launch --use-bootstrap almond:0.15.0 --scala 3.9.0 -- \
-     --install --id scala39 --display-name "Scala 3.9" --variable-inspector --use-notebook-coursier-logger
+   cs launch --use-bootstrap almond:0.16.0 --scala 3.10.1 -- \
+     --install --id scala310 --display-name "Scala 3.10" --variable-inspector --use-notebook-coursier-logger
    ```
    (`--variable-inspector` makes the kernels track variables for the variable inspector, and
    `--use-notebook-coursier-logger` makes them show the progress of dependency downloads in the notebooks,
