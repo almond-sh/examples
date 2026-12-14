@@ -9,10 +9,8 @@
 // in JUPYTER_PATH and the default Jupyter directories.
 
 //> using scala 2.13
-// jitpack is needed for jvm-repr, a dependency of almond
-//> using repository jitpack
-//> using dep sh.almond::kernel:0.15.0
-//> using dep com.lihaoyi::os-lib:0.11.8
+//> using dep sh.almond::kernel:0.16.0
+//> using dep com.lihaoyi::os-lib:0.11.10
 //> using dep com.lihaoyi::ujson:4.4.3
 
 import almond.channels.{Channel, ConnectionParameters, Message}

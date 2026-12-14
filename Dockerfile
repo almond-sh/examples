@@ -1,4 +1,4 @@
-FROM almondsh/almond:0.15.0
+FROM almondsh/almond:0.16.0
 
 USER root
 # dot, used by reftree in interactive_computing_article.ipynb
@@ -39,9 +39,9 @@ RUN cd /opt/acp-agents && \
     npm ci --no-audit --no-fund --loglevel=error --cache /tmp/npm-cache && \
     rm -rf /tmp/npm-cache
 
-# JupyterLab, its extensions (the variable inspector, …) and Jupyter AI, along with the packages the
+# JupyterLab, its extensions (the variable inspector, almond-scalafmt, and plotly, which ships the
+# JupyterLab extension rendering plotly-scala charts) and Jupyter AI, along with the packages the
 # notebooks need:
-# - plotly ships the JupyterLab extension rendering plotly-scala charts
 # - numpy, pandas and matplotlib are used from Scala via ScalaPy, in scalapy.ipynb
 # pyopenssl is updated too, as the version of the image (that conda uses) rejects the
 # cryptography version that Jupyter AI pulls.
@@ -49,7 +49,6 @@ COPY --chown=${NB_UID}:${NB_GID} jupyter/requirements.txt /tmp/jupyter-requireme
 RUN pip install --no-cache-dir \
       -r /tmp/jupyter-requirements.txt \
       pyopenssl==26.4.0 \
-      plotly==7.1.0 \
       numpy==2.4.6 \
       pandas==3.1.0 \
       matplotlib==3.11.2 && \
@@ -59,13 +58,10 @@ RUN pip install --no-cache-dir \
 # changed by users still take precedence.
 COPY --chown=${NB_UID}:${NB_GID} jupyter/jupyterlab-overrides.json ${CONDA_DIR}/share/jupyter/lab/settings/overrides.d/almond.json
 
-# Makes the kernels track variables from the start, for the variable inspector, and show dependency
-# downloads in the notebooks with almond's notebook coursier logger, which is off by default: a line
-# per file, with its progress, that goes away once the file is downloaded, rather than "Downloading ..."
-# and "Downloaded ..." lines on stderr that stay in the output. almond images after 0.15.0 enable the
-# latter already, so --use-notebook-coursier-logger can go once we're based on one of those.
+# Makes the kernels track variables from the start, for the variable inspector. (The kernels of the
+# almond image already show dependency downloads in the notebooks, with almond's notebook coursier logger.)
 COPY --chown=${NB_UID}:${NB_GID} jupyter/add-kernel-options.py /tmp/add-kernel-options.py
-RUN python /tmp/add-kernel-options.py --variable-inspector --use-notebook-coursier-logger && \
+RUN python /tmp/add-kernel-options.py --variable-inspector && \
     rm -f /tmp/add-kernel-options.py
 
 # Spark needs these on Java 17 (see spark.ipynb). Jupyter runs the kernels with java directly,
