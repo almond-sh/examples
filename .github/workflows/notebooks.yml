@@ -106,3 +106,86 @@ jobs:
             almond-examples \
             /scala-cli/scala-cli --server=false --workspace /tmp/run-notebooks /scripts/run-notebooks.sc -- \
               --attempts "$attempts" "${NOTEBOOK#notebooks/}"
+
+  # Once all the notebooks ran fine, publishes the image as almondsh/examples:latest (main) or
+  # almondsh/examples:next (next branch), so that the examples can be run with a single docker run.
+  # The image is built on a runner of each platform, pushed by digest, then the digests are merged in
+  # a multi-platform image by the publish-image job.
+  build-image:
+    needs: run
+    if: >-
+      github.repository == 'almond-sh/examples' && github.event_name != 'pull_request' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/next')
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+      - name: Build and push by digest
+        env:
+          PLATFORM: linux/${{ matrix.arch }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          docker buildx build \
+            --platform "$PLATFORM" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --output "type=image,name=almondsh/examples,push-by-digest=true,name-canonical=true,push=true" \
+            --metadata-file metadata.json \
+            .
+          mkdir -p digests
+          jq -r '."containerimage.digest"' metadata.json > "digests/$ARCH"
+          cat "digests/$ARCH"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: image-digest-${{ matrix.arch }}
+          path: digests
+          if-no-files-found: error
+          retention-days: 1
+
+  publish-image:
+    needs: build-image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Runs of the same branch publish one at a time, and each checks that its commit is still the
+    # head of its branch, so that an older commit doesn't replace the image of a newer one
+    concurrency:
+      group: publish-image-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: image-digest-*
+          merge-multiple: true
+          path: digests
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+      - name: Create the multi-platform image
+        env:
+          TAG: ${{ github.ref == 'refs/heads/main' && 'latest' || 'next' }}
+        run: |
+          head="$(git ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_REF" | cut -f 1)"
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "$GITHUB_REF is now at $head, not publishing the image of $GITHUB_SHA"
+            exit 0
+          fi
+          args=()
+          for f in digests/*; do
+            args+=("almondsh/examples@$(cat "$f")")
+          done
+          docker buildx imagetools create -t "almondsh/examples:$TAG" "${args[@]}"
+          docker buildx imagetools inspect "almondsh/examples:$TAG"

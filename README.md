@@ -40,15 +40,22 @@ An even better way to learn about Jupyter and Almond is to run it locally so you
 
 ### Via Docker
 The [`Dockerfile`](Dockerfile) of this repository builds an image with the notebooks, based on the
-["full" almond Docker image](https://almond.sh/docs/try-docker#full-images).
-Build and run it with
+["full" almond Docker image](https://almond.sh/docs/try-docker#full-images). CI publishes it as
+[`almondsh/examples`](https://hub.docker.com/r/almondsh/examples) after the notebooks ran fine, so run it with
 
+```bash
+docker run -it --rm -p 8888:8888 almondsh/examples
+```
+
+Then copy the URL shown in the Docker output into your browser.
+
+`almondsh/examples:next` is the image of the [`next` branch](#run-interactively-on-binder), with the latest almond snapshot.
+To build the image from your clone of this repository instead, like after changing the notebooks or the
+`Dockerfile`, run
 ```bash
 docker build -t almond-examples .
 docker run -it --rm -p 8888:8888 almond-examples
 ```
-
-Then copy the URL shown in the Docker output into your browser.
 
 The image has the same JupyterLab setup as the [`dev.jupyter*` Mill commands](https://almond.sh/docs/dev-from-sources)
 of almond: the [variable inspector](https://github.com/jupyterlab-contrib/jupyterlab-variableInspector)
@@ -57,14 +64,14 @@ of almond: the [variable inspector](https://github.com/jupyterlab-contrib/jupyte
 and the same default settings. Jupyter AI can chat with Claude and Codex, provided their credentials are passed to the
 container, like
 ```bash
-docker run -it --rm -p 8888:8888 -e ANTHROPIC_API_KEY -e OPENAI_API_KEY almond-examples
+docker run -it --rm -p 8888:8888 -e ANTHROPIC_API_KEY -e OPENAI_API_KEY almondsh/examples
 ```
 
 The image sets `JDK_JAVA_OPTIONS`, so that the kernels can run Spark (see [the Spark notebook](notebooks/spark.ipynb)).
 To pass Java options of your own to the kernels, like `-Xmx8g`, use `JAVA_TOOL_OPTIONS` rather than
 `JDK_JAVA_OPTIONS` (which would override the options of the image), like
 ```bash
-docker run -it --rm -p 8888:8888 -e JAVA_TOOL_OPTIONS=-Xmx8g almond-examples
+docker run -it --rm -p 8888:8888 -e JAVA_TOOL_OPTIONS=-Xmx8g almondsh/examples
 ```
 
 ### Locally on your machine
@@ -95,6 +102,7 @@ A couple of notebooks have extra local requirements that the Docker image alread
 CI ([`.github/workflows/notebooks.yml`](.github/workflows/notebooks.yml)) runs all the notebooks in the Docker image, on each push to `main` and weekly, with the [Scala CLI](https://scala-cli.virtuslab.org)
 script [`scripts/run-notebooks.sc`](scripts/run-notebooks.sc). It also runs them on the [`next` branch](#run-interactively-on-binder),
 each time it's updated, to check them against the latest almond snapshot.
+When all of them ran fine on `main` or `next`, it publishes the image as `almondsh/examples:latest` or `almondsh/examples:next`.
 Cells showing code that doesn't compile or throws on purpose are tagged `raises-exception`: they must fail, and
 no other cell may. To run some notebooks the same way locally, with the kernels installed as above:
 ```bash
