@@ -42,7 +42,7 @@ RUN cd /opt/acp-agents && \
 # JupyterLab, its extensions (the variable inspector, almond-scalafmt, and plotly, which ships the
 # JupyterLab extension rendering plotly-scala charts) and Jupyter AI, along with the packages the
 # notebooks need:
-# - numpy, pandas and matplotlib are used from Scala via ScalaPy, in scalapy.ipynb
+# - numpy, pandas and matplotlib are used by scalapy.ipynb, from %%python cells and from Scala via ScalaPy
 # pyopenssl is updated too, as the version of the image (that conda uses) rejects the
 # cryptography version that Jupyter AI pulls.
 COPY --chown=${NB_UID}:${NB_GID} jupyter/requirements.txt /tmp/jupyter-requirements.txt
