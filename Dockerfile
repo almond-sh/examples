@@ -1,7 +1,7 @@
 # The "full" almond image: JupyterLab and the almond kernels, plus the JupyterLab extensions of the
 # dev.jupyter* Mill commands of almond (variable inspector, almond-scalafmt, plotly, which renders
 # plotly-scala charts, …) and Jupyter AI
-FROM almondsh/almond:0.16.0-full
+FROM almondsh/almond-snapshot:latest@sha256:0d50663cb3c04e3ff306c3ce8f507b802fb023a7c4bdb76cf01acceb575aaeab
 
 USER root
 # dot, used by reftree in interactive_computing_article.ipynb
